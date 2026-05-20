@@ -1,0 +1,70 @@
+{
+  "name": "AI Stock Alert Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "stock-alert",
+        "httpMethod": "POST",
+        "responseMode": "onReceived"
+      },
+      "id": "webhook_node",
+      "name": "Receive Stock Alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "return items.map(item => {\n  const data = item.json;\n\n  return {\n    json: {\n      symbol: data.symbol,\n      action: data.action,\n      confidence_score: data.confidence,\n      reasons: data.reasons,\n      timestamp: data.timestamp_ist || new Date().toISOString()\n    }\n  };\n});"
+      },
+      "id": "format_node",
+      "name": "Format Message",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "to": "nvechham@gmail.com",
+        "subject": "AI Stock Alert – {{ $json.symbol || 'UNKNOWN' }}",
+        "text": "Action: {{ $json.action || 'N/A' }}\nConfidence: {{ $json.confidence_score || 'N/A' }}\n\nReasons:\n{{ Array.isArray($json.reasons) ? $json.reasons.join(\"\\n\") : \"No detailed reasons provided\" }}\n\nGenerated at: {{ $json.timestamp || '' }}"
+      },
+      "id": "email_node",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [700, 300],
+      "credentials": {
+        "smtp": {
+          "id": "xWYwEYYtUWkTTTl2",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Stock Alert": {
+      "main": [
+        [
+          {
+            "node": "Format Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Message": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true
+}

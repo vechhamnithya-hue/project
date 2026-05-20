@@ -1,0 +1,28 @@
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
+import os
+
+
+def generate_suggestions_pdf(result):
+    symbol = result["symbol"]
+    filename = f"suggestions_{symbol}.pdf"
+    filepath = os.path.join("reports", filename)
+
+    c = canvas.Canvas(filepath, pagesize=A4)
+    text = c.beginText(40, 800)
+
+    text.textLine(f"Stock: {symbol}")
+    text.textLine(f"Action: {result['action']}")
+    text.textLine(f"Confidence: {result['confidence_label']}")
+    text.textLine("")
+    text.textLine("Suggestions:")
+    text.textLine("")
+
+    for s in result["suggestions"]:
+        text.textLine(f"[{s['severity']}] {s['message']}")
+        text.textLine("")
+
+    c.drawText(text)
+    c.save()
+
+    return filepath

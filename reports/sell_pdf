@@ -1,0 +1,41 @@
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
+from datetime import datetime
+import pytz
+import os
+
+IST = pytz.timezone("Asia/Kolkata")
+
+
+def generate_sell_pdf(report):
+    if report["action"] != "SELL":
+        return None
+
+    os.makedirs("reports/pdfs", exist_ok=True)
+    ts = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
+    path = f"reports/pdfs/SELL_{report['symbol']}_{ts}.pdf"
+
+    c = canvas.Canvas(path, pagesize=A4)
+    text = c.beginText(40, 800)
+
+    text.textLine("Stock Analysis Report")
+    text.textLine("--------------------")
+    text.textLine(f"Symbol      : {report['symbol']}")
+    text.textLine(f"Action      : SELL")
+    text.textLine(f"Confidence  : SELL")
+    text.textLine(f"ML Probability: {report['ml_probability']}")
+    text.textLine(f"Risk Score  : {report['risk_score']}")
+    text.textLine(f"Sentiment   : {report['sentiment']}")
+    text.textLine("")
+    text.textLine("Reasons:")
+
+    for r in report["reasons"]:
+        text.textLine(f"- {r}")
+
+    text.textLine("")
+    text.textLine("Generated At:")
+    text.textLine(datetime.now(IST).isoformat())
+
+    c.drawText(text)
+    c.save()
+    return path

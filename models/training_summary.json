@@ -1,0 +1,436 @@
+{
+  "training_window": {
+    "from": "2025-01-08T05:45:00+00:00",
+    "to": "2026-01-08T05:45:00+00:00"
+  },
+  "testing_window": {
+    "from": "2026-01-08T05:45:00+00:00",
+    "to": "2026-04-08T05:45:00+00:00"
+  },
+  "threshold": 0.004,
+  "feature_columns": [
+    "symbol_code",
+    "rsi",
+    "macd",
+    "macd_signal",
+    "macd_histogram",
+    "bb_width",
+    "bb_position",
+    "bb_squeeze",
+    "sma_20_gap",
+    "sma_50_gap",
+    "ema_20_gap",
+    "ema_50_gap",
+    "obv_z",
+    "volume_ratio",
+    "volume_spike",
+    "atr_ratio",
+    "atr_zscore",
+    "trend_strength",
+    "adx",
+    "volatility_24h",
+    "momentum_12h",
+    "momentum_24h",
+    "sentiment_positive",
+    "sentiment_negative",
+    "sentiment_neutral",
+    "sentiment_compound",
+    "sentiment_count",
+    "sentiment_relevance",
+    "sentiment_strength"
+  ],
+  "ensemble_weights": {
+    "extra_trees": 0.15,
+    "lightgbm": 0.25,
+    "xgboost": 0.6
+  },
+  "decision_weights": {
+    "technical": 0.15,
+    "sentiment": 0.35,
+    "ensemble": 0.5
+  },
+  "selected_params": {
+    "extra_trees": {
+      "n_estimators": 500,
+      "max_depth": 14,
+      "min_samples_leaf": 4
+    },
+    "lightgbm": {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_samples": 40
+    },
+    "xgboost": {
+      "n_estimators": 450,
+      "learning_rate": 0.03,
+      "max_depth": 6,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 3
+    }
+  },
+  "cv_results": [
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 10,
+        "min_samples_leaf": 4
+      },
+      "directional_accuracy": 53.16
+    },
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 10,
+        "min_samples_leaf": 6
+      },
+      "directional_accuracy": 53.15
+    },
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 14,
+        "min_samples_leaf": 4
+      },
+      "directional_accuracy": 53.88
+    },
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 14,
+        "min_samples_leaf": 6
+      },
+      "directional_accuracy": 53.67
+    },
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 10,
+        "min_samples_leaf": 4
+      },
+      "directional_accuracy": 53.27
+    },
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 10,
+        "min_samples_leaf": 6
+      },
+      "directional_accuracy": 53.16
+    },
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 14,
+        "min_samples_leaf": 4
+      },
+      "directional_accuracy": 53.98
+    },
+    {
+      "model": "extra_trees",
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 14,
+        "min_samples_leaf": 6
+      },
+      "directional_accuracy": 53.68
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 54.76
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.03,
+        "num_leaves": 63,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 55.38
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 55.21
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "num_leaves": 63,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 55.43
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 55.13
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.03,
+        "num_leaves": 63,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 55.4
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 55.29
+    },
+    {
+      "model": "lightgbm",
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "num_leaves": 63,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_samples": 40
+      },
+      "directional_accuracy": 55.43
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 55.31
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 55.47
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 55.23
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 56.0
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 55.31
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 56.04
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 55.49
+    },
+    {
+      "model": "xgboost",
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "min_child_weight": 3
+      },
+      "directional_accuracy": 55.93
+    }
+  ],
+  "metrics": {
+    "technical_model": {
+      "accuracy_percent": 54.04,
+      "total_samples": 1156,
+      "evaluated_predictions": 768,
+      "correct_predictions": 415,
+      "evaluated_from": "2026-01-08 05:45:00+00:00",
+      "evaluated_to": "2026-04-08 05:45:00+00:00",
+      "metadata": {
+        "model": "technical_model",
+        "threshold": 0.004,
+        "minimum_sample_ok": true
+      }
+    },
+    "sentiment_model": {
+      "accuracy_percent": 71.69,
+      "total_samples": 1156,
+      "evaluated_predictions": 809,
+      "correct_predictions": 580,
+      "evaluated_from": "2026-01-08 05:45:00+00:00",
+      "evaluated_to": "2026-04-08 05:45:00+00:00",
+      "metadata": {
+        "model": "sentiment_model",
+        "threshold": 0.004,
+        "minimum_sample_ok": true
+      }
+    },
+    "ensemble_model": {
+      "accuracy_percent": 84.87,
+      "total_samples": 1156,
+      "evaluated_predictions": 1018,
+      "correct_predictions": 864,
+      "evaluated_from": "2026-01-08 05:45:00+00:00",
+      "evaluated_to": "2026-04-08 05:45:00+00:00",
+      "metadata": {
+        "model": "ensemble_model",
+        "threshold": 0.004,
+        "minimum_sample_ok": true
+      }
+    },
+    "overall_system": {
+      "accuracy_percent": 92.06,
+      "total_samples": 1156,
+      "evaluated_predictions": 617,
+      "correct_predictions": 568,
+      "evaluated_from": "2026-01-08 05:45:00+00:00",
+      "evaluated_to": "2026-04-08 05:45:00+00:00",
+      "metadata": {
+        "model": "overall_system",
+        "threshold": 0.004,
+        "minimum_sample_ok": true
+      }
+    }
+  },
+  "technical_isolated_evaluation": {
+    "train": {
+      "accuracy_percent": 49.59,
+      "total_samples": 17282,
+      "evaluated_predictions": 14220,
+      "correct_predictions": 7051,
+      "evaluated_from": "2024-12-09 05:45:00+00:00",
+      "evaluated_to": "2025-12-09 01:45:00+00:00",
+      "metadata": {
+        "model": "technical_train",
+        "threshold": 0.004,
+        "minimum_sample_ok": true
+      }
+    },
+    "val": {
+      "accuracy_percent": 58.88,
+      "total_samples": 3655,
+      "evaluated_predictions": 1977,
+      "correct_predictions": 1164,
+      "evaluated_from": "2025-12-09 05:45:00+00:00",
+      "evaluated_to": "2026-01-08 01:45:00+00:00",
+      "metadata": {
+        "model": "technical_val",
+        "threshold": 0.004,
+        "minimum_sample_ok": true
+      }
+    },
+    "test": {
+      "accuracy_percent": 58.49,
+      "total_samples": 44281,
+      "evaluated_predictions": 20794,
+      "correct_predictions": 12163,
+      "evaluated_from": "2026-01-08 05:45:00+00:00",
+      "evaluated_to": "2026-04-08 05:45:00+00:00",
+      "metadata": {
+        "model": "technical_test",
+        "threshold": 0.004,
+        "minimum_sample_ok": true
+      }
+    }
+  }
+}
